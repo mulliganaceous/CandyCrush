@@ -225,6 +225,8 @@ def _demo4():
         if bombspawn[k][1] >= 0 or bombspawn[k][2] >= 0:
             print(k + 1, bombspawn[k])
 
+enumerate_moves()
+
 res = count_board_elements_across_levels(7, arr)
 for k in res:
     print(k, res[k])
