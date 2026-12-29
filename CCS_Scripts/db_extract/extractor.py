@@ -23,6 +23,7 @@ def obtain_attribute(n, a, fallback):
 def enumerate_moves():
     a = list(map(lambda lvl: json.loads(lvl[1])['moveLimit'], arr))
     fig, ax = plt.subplots(figsize=(40, 10))
+    ax.set(xlabel="level", ylabel="moves", title="moves by level (2026 Sep 8)")
     ax.set_xticks(ticks=range(0, 25000, 1000), minor=True)
     ax.set_xticks(range(0, 25000, 5000))
     ax.grid(which='both')
@@ -32,6 +33,7 @@ def enumerate_moves():
     plt.show()
 
     fig, ax = plt.subplots(figsize=(20, 10))
+    ax.set(xlabel="moves", ylabel="count", title="moves distribution (2026 Sep 8)")
     ax.grid(which='both')
     values, bins, bars = ax.hist(a, bins=range(10, 51, 1), align='left')
     ax.bar_label(bars)
@@ -231,7 +233,7 @@ res = count_board_elements_across_levels(7, arr)
 for k in res:
     print(k, res[k])
 
-res = cur.execute("SELECT * FROM batched_levels WHERE rowid=4045;")
+res = cur.execute("SELECT * FROM batched_levels WHERE rowid=4046;")
 lvl = res.fetchone()
 lvl = json.loads(lvl[1])['tileMap']
 g = open("tilemap.tsv", 'w')
